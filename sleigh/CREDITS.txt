@@ -1,0 +1,10 @@
+Reindeer — Quaternius. CC0 1.0.
+https://github.com/nrohozen/santa-tracker/blob/main/vendor/models/reindeer.glb
+https://creativecommons.org/publicdomain/zero/1.0/
+Adapted by resizing and softening the material for the night scene.
+
+Jolly Santa — Tomato Owl. CC BY 4.0.
+https://sketchfab.com/3d-models/jolly-santa-70b151ec7e16448186e49a7ce29c518e
+https://github.com/Kaaviya-S-S/Christmas-Scene/blob/main/public/assets/jolly_santa.glb
+https://creativecommons.org/licenses/by/4.0/
+Adapted in this project by resizing and posing the character to sit and hold the sleigh reins.
