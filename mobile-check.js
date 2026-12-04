@@ -3,28 +3,28 @@
     (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   if (!mobile || /(?:^|[?&])3d=1(?:&|$)/.test(location.search)) return;
   var switched = false;
-  function fallback(use3D) {
+  function openMobile3D() {
     if (switched) return;
     switched = true;
-    location.replace(new URL(use3D ? './mobile-3d/' : './mobile.html', location.href).href);
+    location.replace(new URL('./mobile-3d/', location.href).href);
   }
   try {
     var probe = document.createElement('canvas');
     var gl = probe.getContext('webgl2', { antialias: false, depth: true, alpha: false });
-    if (!gl) { fallback(); return; }
+    if (!gl) return;
     var ext = gl.getExtension('WEBGL_lose_context');
     if (ext) ext.loseContext();
-  } catch (_) { fallback(); return; }
+  } catch (_) { return; }
   document.addEventListener('webglcontextlost', function (event) {
-    if (event.target && event.target.isConnected && event.target.closest('#root')) fallback(true);
+    if (event.target && event.target.isConnected && event.target.closest('#root')) openMobile3D();
   }, true);
   window.addEventListener('error', function (event) {
     if (event.target && event.target.tagName === 'SCRIPT' &&
-        event.target.getAttribute('type') === 'module') fallback(true);
+        event.target.getAttribute('type') === 'module') openMobile3D();
   }, true);
   function checkError() {
     var status = document.querySelector('#root .scene-status');
-    if (status && /无法启动|Could not start/i.test(status.textContent || '')) fallback(true);
+    if (status && /无法启动|Could not start/i.test(status.textContent || '')) openMobile3D();
   }
   document.addEventListener('DOMContentLoaded', function () {
     var root = document.getElementById('root');
